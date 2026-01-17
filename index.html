@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arch Stone - الصفحة الرئيسية</title>
+<style>
+/* ==========================
+   RESET
+========================== */
+* { margin:0; padding:0; box-sizing:border-box; font-family:"Montserrat", sans-serif; scroll-behavior:smooth; }
+body { background:#fff; color:#222; overflow-x:hidden; }
+
+/* ==========================
+   COLORS
+========================== */
+:root {
+    --gold: #d4af37;
+    --dark-gray: #222;
+    --white: #fff;
+    --light-gray: #f9f9f9;
+}
+
+/* ==========================
+   HEADER
+========================== */
+header {
+    width:100%;
+    height:90px;
+    background:var(--dark-gray);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 40px;
+    position:fixed;
+    top:0;
+    z-index:9999;
+}
+.logo img { height:65px; }
+nav { display:flex; gap:25px; align-items:center; }
+nav a { color:var(--white); font-size:18px; text-decoration:none; transition:0.3s; }
+nav a:hover { color:var(--gold); }
+.language { margin-right:15px; cursor:pointer; color:var(--gold); font-weight:bold; }
+
+/* ==========================
+   HAMBURGER MENU
+========================== */
+.hamburger {
+    display:none;
+    flex-direction:column;
+    gap:6px;
+    cursor:pointer;
+    padding:5px;
+    background: rgba(0,0,0,0.2);
+    border-radius:8px;
+    transition:0.3s;
+}
+.hamburger:hover { background: rgba(0,0,0,0.4); }
+.hamburger span { width:32px; height:4px; background: var(--white); border-radius:2px; transition:0.3s; }
+
+/* ==========================
+   MOBILE NAV
+========================== */
+.mobile-nav { display:none; position:absolute; top:90px; right:0; width:100%; background:var(--dark-gray); padding:20px 0; }
+.mobile-nav a { display:block; padding:15px; color:var(--white); text-decoration:none; }
+.mobile-nav a:hover { background:#333; }
+@media(max-width:900px){ nav a{ display:none; } .hamburger{ display:flex; } .language{ margin-right:30px; } }
+
+/* ==========================
+   BANNER
+========================== */
+.banner {
+    margin-top:90px;
+    width:100%;
+    height:100vh;
+    position:relative;
+    overflow:hidden;
+}
+.banner-images {
+    width:100%;
+    height:100%;
+    position:absolute;
+    top:0; left:0;
+    z-index:-1;
+}
+.banner-images img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    position:absolute;
+    opacity:0;
+    animation:slideFade 18s infinite;
+}
+.banner-images img:nth-child(1){ animation-delay:0s; }
+.banner-images img:nth-child(2){ animation-delay:6s; }
+.banner-images img:nth-child(3){ animation-delay:12s; }
+@keyframes slideFade {
+    0% { opacity:0; transform: scale(1); }
+    5% { opacity:1; transform: scale(1.05); }
+    30% { opacity:1; transform: scale(1.08); }
+    33% { opacity:0; transform: scale(1.12); }
+    100% { opacity:0; }
+}
+.banner-content {
+    position:absolute;
+    top:50%;
+    right:50%;
+    transform: translate(50%,-50%);
+    text-align:center;
+    color:white;
+}
+.banner-content h1 { font-size:55px; color:var(--gold); margin-bottom:15px; font-weight:700; text-shadow: 2px 2px 8px #000; }
+.fixed-text { font-size:28px; margin-bottom:10px; color:white; text-shadow: 1px 1px 6px #000; }
+.changing-text { font-size:30px; font-weight:bold; color:var(--white); height:40px; overflow:hidden; }
+.changing-text span { display:block; animation:changeWords 6s infinite; }
+@keyframes changeWords {
+    0% { transform: translateY(0); }
+    33% { transform: translateY(-40px); }
+    66% { transform: translateY(-80px); }
+    100% { transform: translateY(0); }
+}
+.search-box { margin-top:40px; text-align:center; }
+.search-box input {
+    width:450px; height:50px; padding:0 20px; border:2px solid var(--gold);
+    border-radius:40px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(5px);
+    color:white; font-size:20px; transition:0.3s;
+}
+.search-box input:focus { background:rgba(255,255,255,0.3); outline:none; }
+@media(max-width:600px){ .search-box input{ width:95%; } }
+
+/* ==========================
+   FEATURED WORKS
+========================== */
+.featured-works {
+    margin:80px auto 120px;
+    text-align:center;
+    max-width:1200px;
+}
+.featured-works h2 {
+    color: var(--gold);
+    margin-bottom:40px;
+    font-size:42px;
+    font-weight:700;
+}
+.featured-grid {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:40px;
+}
+.work-item {
+    width:350px;
+    cursor:pointer;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 6px 20px rgba(0,0,0,0.3);
+    transition:0.4s;
+    background:var(--white);
+}
+.work-item:hover { transform:translateY(-10px) scale(1.03); box-shadow:0 10px 30px rgba(0,0,0,0.4); }
+.work-item img { width:100%; display:block; }
+.work-info { padding:20px; text-align:center; }
+.work-info h3 { font-size:24px; margin-bottom:10px; color:var(--dark-gray); }
+.work-info p { font-size:16px; color:#555; line-height:1.5; }
+
+</style>
+
+<script>
+function toggleMenu(){
+    const nav=document.querySelector(".mobile-nav");
+    nav.style.display = nav.style.display==="block"?"none":"block";
+}
+
+/* SEARCH FUNCTION */
+function filterWorks() {
+    const input = document.getElementById('searchInput').value.toLowerCase();
+    const works = document.querySelectorAll('.work-item');
+    works.forEach(work => {
+        const title = work.querySelector('h3').innerText.toLowerCase();
+        if(title.includes(input)) work.style.display = 'block';
+        else work.style.display = 'none';
+    });
+}
+</script>
+
+</head>
+<body>
+
+<header>
+    <div class="logo"><img src="logo.png" alt="Arch Stone Logo"></div>
+    <nav>
+        <a href="#">الرئيسية</a>
+        <a href="#">الخدمات</a>
+        <a href="#">من نحن</a>
+        <a href="projects.html">المشاريع</a>
+        <span class="language">AR</span>
+    </nav>
+    <div class="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+    </div>
+</header>
+
+<div class="mobile-nav">
+    <a href="#">الرئيسية</a>
+    <a href="#">الخدمات</a>
+    <a href="#">من نحن</a>
+    <a href="projects.html">المشاريع</a>
+    <a class="language">AR</a>
+</div>
+
+<!-- BANNER -->
+<section class="banner">
+    <div class="banner-images">
+        <img src="https://picsum.photos/1920/1080?random=11">
+        <img src="https://picsum.photos/1920/1080?random=12">
+        <img src="https://picsum.photos/1920/1080?random=13">
+    </div>
+    <div class="banner-content">
+        <h1>ARC STONE</h1>
+        <div class="fixed-text">خبرة أكثر من 25 عاماً</div>
+        <div class="changing-text">
+            <span>GRC – GRB – GRG – GRBM</span>
+            <span>حلول معمارية متكاملة</span>
+            <span>تشطيب واجهات احترافية</span>
+        </div>
+        <div class="search-box">
+            <input id="searchInput" type="text" placeholder="ابحث عن مشروع..." onkeyup="filterWorks()">
+        </div>
+    </div>
+</section>
+
+وز
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arch Stone - الأعمال المميزة ومن نحن</title>
+<style>
+:root{--gold:#d4af37;--dark-gray:#222;--white:#fff;--light-gray:#f9f9f9;}
+body{margin:0;font-family:"Montserrat",sans-serif;background:var(--light-gray);color:#222;}
+header{width:100%;height:70px;background:var(--dark-gray);display:flex;align-items:center;padding:0 30px;position:fixed;top:0;z-index:999;}
+header .logo img{height:50px;}
+nav{margin-left:auto;}
+nav a{color:white;text-decoration:none;margin-left:25px;font-size:18px;transition:0.3s;}
+nav a:hover{color:var(--gold);}
+
+/* ==========================
+   الأعمال المميزة
+========================== */
+.featured-projects{max-width:1300px;margin:120px auto 80px auto;padding:20px;}
+.featured-projects h2{text-align:center;font-size:36px;color:var(--gold);margin-bottom:50px;}
+.featured-projects .projects-container{display:flex;flex-wrap:wrap;gap:40px;justify-content:center;}
+.featured-projects .project-card{flex:1 1 350px;max-width:400px;background:white;border-radius:15px;box-shadow:0 6px 20px rgba(0,0,0,0.2);cursor:pointer;transition:0.3s;}
+.featured-projects .project-card:hover{transform:translateY(-5px);}
+.featured-projects img{width:100%;border-radius:15px 15px 0 0;}
+.featured-projects h3{text-align:center;color:var(--gold);padding:15px 0;margin:0;font-size:22px;}
+
+/* ==========================
+   قسم من نحن الديناميكي
+========================== */
+.about-dynamic{max-width:1300px;margin:80px auto;padding:20px;display:flex;gap:50px;align-items:flex-start;background:#f9f9f9;border-radius:15px;}
+.about-dynamic .main-image{flex:1;min-width:350px;}
+.about-dynamic .main-image img{width:100%;border-radius:15px;box-shadow:0 6px 20px rgba(0,0,0,0.2);}
+.about-dynamic .about-cards{flex:1;min-width:350px;display:flex;flex-direction:column;gap:20px;}
+.about-cards .card{background:white;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.15);padding:20px;cursor:pointer;transition:0.3s;}
+.card-header{display:flex;align-items:center;justify-content:space-between;}
+.card-header img{border-radius:50%;width:70px;height:70px;}
+.card-header h3{margin:0;color:var(--gold);font-size:20px;}
+.card-text{display:none;margin-top:15px;font-size:16px;color:#333;line-height:1.6;}
+@media(max-width:900px){.about-dynamic{flex-direction:column;}.main-image,.about-cards{width:100%;} .featured-projects .projects-container{flex-direction:column;align-items:center;}}
+</style>
+<script>
+function toggleText(header){
+  const text = header.nextElementSibling;
+  if(text.style.display==="none"||text.style.display===""){
+    text.style.display="block";
+    header.querySelector('span').innerHTML="&#9650;";
+  }else{
+    text.style.display="none";
+    header.querySelector('span').innerHTML="&#9660;";
+  }
+}
+</script>
+</head>
+<body>
+
+<!-- ==========================
+   الأعمال المميزة
+========================== -->
+<section class="featured-projects">
+  <h2>الأعمال المميزة</h2>
+  <div class="projects-container">
+    <a href="project1.html" class="project-card">
+      <img src="https://picsum.photos/400/300?random=201" alt="مشروع 1">
+      <h3>مشروع داخلي فاخر</h3>
+    </a>
+    <a href="project2.html" class="project-card">
+      <img src="https://picsum.photos/400/300?random=202" alt="مشروع 2">
+      <h3>واجهة معمارية مميزة</h3>
+    </a>
+    <a href="project3.html" class="project-card">
+      <img src="https://picsum.photos/400/300?random=203" alt="مشروع 3">
+      <h3>تصميم خارجي حديث</h3>
+    </a>
+  </div>
+</section>
+
+<!-- ==========================
+   قسم من نحن الديناميكي
+========================== -->
+<section class="about-dynamic">
+  <!-- الصورة الكبيرة على الشمال -->
+  <div class="main-image">
+    <img src="https://picsum.photos/500/600?random=601" alt="من نحن">
+  </div>
+
+  <!-- الخانات على اليمين -->
+  <div class="about-cards">
+    <div class="card">
+      <div class="card-header" onclick="toggleText(this)">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <img src="https://picsum.photos/70/70?random=701" alt="صورة 1">
+          <h3>خبرة 25 عاماً</h3>
+        </div>
+        <span style="font-size:24px;color:#d4af37;">&#9660;</span>
+      </div>
+      <div class="card-text">خبرتنا الطويلة في مجال GRC وGRB تجعلنا نقدم أفضل التصاميم والتشطيبات.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="toggleText(this)">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <img src="https://picsum.photos/70/70?random=702" alt="صورة 2">
+          <h3>فريق متميز</h3>
+        </div>
+        <span style="font-size:24px;color:#d4af37;">&#9660;</span>
+      </div>
+      <div class="card-text">فريقنا من المهندسين والفنيين المحترفين يضمن تنفيذ المشاريع بأعلى جودة.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="toggleText(this)">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <img src="https://picsum.photos/70/70?random=703" alt="صورة 3">
+          <h3>تصاميم مبتكرة</h3>
+        </div>
+        <span style="font-size:24px;color:#d4af37;">&#9660;</span>
+      </div>
+      <div class="card-text">نقدم حلول تصميم مبتكرة تجمع بين الجمال والعملية في كل مشروع.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="toggleText(this)">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <img src="https://picsum.photos/70/70?random=704" alt="صورة 4">
+          <h3>خدمة عملاء ممتازة</h3>
+        </div>
+        <span style="font-size:24px;color:#d4af37;">&#9660;</span>
+      </div>
+      <div class="card-text">نحرص على التواصل المستمر مع عملائنا وتلبية احتياجاتهم بسرعة وكفاءة.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="toggleText(this)">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <img src="https://picsum.photos/70/70?random=705" alt="صورة 5">
+          <h3>جودة عالية</h3>
+        </div>
+        <span style="font-size:24px;color:#d4af37;">&#9660;</span>
+      </div>
+      <div class="card-text">جميع مشاريعنا تتم وفق أعلى معايير الجودة والدقة في التنفيذ.</div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

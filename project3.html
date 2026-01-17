@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مشروع 1 - Arch Stone</title>
+<style>
+:root{
+  --gold:#d4af37;
+  --dark-gray:#222;
+  --white:#fff;
+  --light-gray:#f9f9f9;
+}
+body{margin:0;font-family:"Montserrat",sans-serif;background:var(--light-gray);color:#222;}
+header{width:100%;height:70px;background:var(--dark-gray);display:flex;align-items:center;padding:0 30px;position:fixed;top:0;z-index:999;}
+header .logo img{height:50px;}
+nav{margin-left:auto;}
+nav a{color:white;text-decoration:none;margin-left:25px;font-size:18px;transition:0.3s;}
+nav a:hover{color:var(--gold);}
+main{margin-top:100px;max-width:1200px;margin-left:auto;margin-right:auto;padding:20px;}
+.project-title h1{color:var(--gold);font-size:42px;margin-bottom:20px;text-align:center;}
+.project-description{font-size:18px;line-height:1.6;margin-bottom:40px;text-align:center;}
+.project-images{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;margin-bottom:40px;}
+.project-images img{width:100%;max-width:600px;border-radius:15px;box-shadow:0 6px 20px rgba(0,0,0,0.2);transition:0.3s;}
+.project-images img:hover{transform:scale(1.05);}
+.back-btn{text-align:center;margin-bottom:40px;}
+.back-btn a{padding:12px 25px;background:var(--gold);color:white;text-decoration:none;border-radius:10px;transition:0.3s;}
+.back-btn a:hover{background:#b8912d;}
+footer{background:var(--dark-gray);color:white;text-align:center;padding:20px 0;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><img src="logo.png" alt="Arch Stone Logo"></div>
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="projects.html">الأعمال المميزة</a>
+  </nav>
+</header>
+
+<main>
+  <div class="project-title">
+    <h1>مشروع 1: تصميم داخلي وخارجي فاخر</h1>
+  </div>
+
+  <div class="project-description">
+    <p>هذا المشروع يجمع بين الكلاسيكية والعصرية في التصميم الداخلي والخارجي. تم التركيز على التفاصيل الدقيقة والجودة العالية للمواد المستخدمة.</p>
+  </div>
+
+  <div class="project-images">
+    <img src="https://picsum.photos/1000/600?random=301" alt="صورة المشروع 1">
+    <img src="https://picsum.photos/1000/600?random=302" alt="صورة المشروع 1">
+    <img src="https://picsum.photos/1000/600?random=303" alt="صورة المشروع 1">
+  </div>
+
+  <div class="back-btn">
+    <a href="index.html">العودة للصفحه الرئيسية</a>
+  </div>
+</main>
+
+<footer>
+  <p>&copy; 2026 Arch Stone. جميع الحقوق محفوظة.</p>
+</footer>
+
+</body>
+</html>
